@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      try {
+        if (localStorage.getItem("planet-theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <title>Planet Lab · OctoIsle 星球实验室</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-page="studio">
+        <img src="mark.svg" alt="" />
+        Planet Lab
+      </button>
+      <nav id="nav"></nav>
+      <div class="actions">
+        <button id="theme" data-action="theme" aria-label="切换主题"></button>
+        <button data-action="help" title="使用帮助" aria-label="使用帮助" data-i="help"></button>
+        <i></i>
+        <button data-action="save" class="outline" data-i="save">保存</button>
+        <button data-action="export" class="primary" data-i="download">导出</button>
+      </div>
+    </header>
+    <main id="studio">
+      <section id="workspace">
+        <div class="editbar">
+          <button class="filename" data-action="file" data-i="folder">
+            <b id="name"></b>
+            <span data-i="down"></span>
+          </button>
+          <i></i>
+          <button data-action="undo" title="撤销 ⌘ Z" data-i="undo"></button>
+          <button data-action="redo" title="重做 ⇧ ⌘ Z" data-i="redo"></button>
+          <i></i>
+          <div id="toolOptions"></div>
+          <button data-action="import" class="outline import" data-i="upload">导入图片</button>
+        </div>
+        <div class="desk">
+          <div id="rail"></div>
+          <div class="workbody">
+            <div id="panes">
+              <section id="flat" class="pane">
+                <div class="panelhead">
+                  <h3 data-i="map">平面画布</h3>
+                  <select aria-label="地图投影" id="layoutChoice" title="切换地图投影"></select>
+                  <small id="dimensions"></small>
+                  <div class="spacer"></div>
+                  <button
+                    data-action="layoutExport"
+                    title="下载当前投影与模板"
+                    data-i="download"
+                  ></button>
+                  <button data-action="grid" data-i="grid" title="参考网格 G"></button>
+                  <button data-action="flat" data-i="expand" title="展开平面画布"></button>
+                </div>
+                <div id="mapStage" class="stage">
+                  <div id="sheet">
+                    <canvas id="map" width="2048" height="1024" aria-label="可绘制的平面画布"></canvas>
+                    <canvas hidden id="atlas"></canvas>
+                    <div hidden id="faceLabels"></div>
+                    <canvas id="guides"></canvas>
+                  </div>
+                  <div class="dock">
+                    <button data-action="zoomOut" data-i="minus" title="缩小"></button>
+                    <button id="zoomValue" data-action="fit" title="恢复适合窗口的比例">100%</button>
+                    <button data-action="zoomIn" data-i="plus" title="放大"></button>
+                    <i></i>
+                    <button data-action="fit" data-i="fit" title="适合窗口"></button>
+                  </div>
+                </div>
+              </section>
+              <section id="round" class="pane">
+                <div class="panelhead">
+                  <h3 data-i="globe">球面预览</h3>
+                  <small id="live">
+                    <em></em>
+                    实时
+                  </small>
+                  <div class="spacer"></div>
+                  <button data-action="capture" title="保存球面快照" data-i="camera"></button>
+                  <button data-action="round" title="展开球面预览" data-i="expand"></button>
+                </div>
+                <div class="stage" id="ballStage">
+                  <canvas id="globe" aria-label="可旋转和绘制的球面预览"></canvas>
+                  <div class="dock">
+                    <button data-action="play" class="play"></button>
+                    <i></i>
+                    <button data-action="view" id="viewpoint"></button>
+                    <i></i>
+                    <button data-action="resetView" title="重置视角" data-i="reset"></button>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <section id="strip">
+              <div>
+                <h3 data-i="image">场景预设</h3>
+                <button data-page="templates">
+                  全部模板
+                  <span data-i="right"></span>
+                </button>
+              </div>
+              <div class="presets"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <aside id="inspector"></aside>
+    </main>
+    <main id="lab" hidden></main>
+    <main id="templates" class="scroll" hidden></main>
+    <main id="library" class="scroll" hidden></main>
+    <footer>
+      <span id="state"></span>
+      <i></i>
+      <span id="coords"></span>
+      <div class="spacer"></div>
+      <span id="hint"></span>
+      <i></i>
+      <button data-action="help" data-i="key">快捷键</button>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <input
+      type="file"
+      id="fileInput"
+      accept="image/png,image/jpeg,image/webp,image/gif,.planet,.psd"
+      hidden
+    />
+    <script src="icons.js"></script>
+    <script src="scenes.js"></script>
+    <script src="globe.js"></script>
+    <div hidden id="cursorMark"></div>
+    <script src="projection.js"></script>
+    <script src="atlas.js"></script>
+    <script src="spheres.js"></script>
+    <script src="maps.js"></script>
+    <script src="files.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
